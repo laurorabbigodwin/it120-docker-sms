@@ -1,0 +1,17 @@
+{% extends "sms/base.html" %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0">Send an SMS</h2>
+  <p class="muted">Active provider (Strategy): <span class="badge">{{ provider }}</span></p>
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+      {{ field.errors }}
+    {% endfor %}
+    <button class="btn" type="submit">Send message</button>
+  </form>
+</div>
+{% endblock %}

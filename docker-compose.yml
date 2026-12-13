@@ -1,0 +1,29 @@
+# Two services: web (Django + Gunicorn) and db (PostgreSQL)
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sms_db
+    restart: unless-stopped
+    env_file: .env                      # POSTGRES_DB / POSTGRES_USER / POSTGRES_PASSWORD
+    volumes:
+      - pgdata:/var/lib/postgresql/data # named volume -> data survives container removal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    image: sms-app:latest
+    container_name: sms_web
+    restart: unless-stopped
+    env_file: .env                      # secrets stay out of the repository
+    ports:
+      - "8000:8000"                     # host:container
+    depends_on:
+      db:
+        condition: service_healthy      # wait until PostgreSQL accepts connections
+
+volumes:
+  pgdata:

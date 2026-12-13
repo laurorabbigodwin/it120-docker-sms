@@ -1,0 +1,15 @@
+{% extends "sms/base.html" %}
+{% block title %}Login - SMS Sender{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:40px auto">
+  <h2 style="margin-top:0">Log in</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label for="{{ form.username.id_for_label }}">Username</label>{{ form.username }}
+    <label for="{{ form.password.id_for_label }}">Password</label>{{ form.password }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn" type="submit">Log in</button>
+  </form>
+</div>
+{% endblock %}

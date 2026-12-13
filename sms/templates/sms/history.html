@@ -1,0 +1,30 @@
+{% extends "sms/base.html" %}
+{% block title %}History - SMS Sender{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0">Message history</h2>
+  {% if items %}
+  <table>
+    <thead><tr><th>When</th><th>To</th><th>Message</th><th>Provider</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for m in items %}
+      <tr>
+        <td>{{ m.created_at|date:"M d, Y H:i" }}</td>
+        <td>{{ m.to_number }}</td>
+        <td>{{ m.body }}{% if m.error %}<div class="help" style="color:#991b1b">{{ m.error }}</div>{% endif %}</td>
+        <td>{{ m.provider }}</td>
+        <td><span class="pill {{ m.status }}">{{ m.get_status_display }}</span></td>
+        <td>
+          <form method="post" action="{% url 'delete' m.pk %}">{% csrf_token %}
+            <button class="btn danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">No messages yet. <a href="{% url 'send' %}">Send one</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}
