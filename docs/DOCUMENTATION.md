@@ -1,8 +1,8 @@
 # SMS Sender – Dockerized Application
 **IT 120 – Integrative Programming and Technologies 2 · Final Project · 1st Semester 2026-2027**
 
-Group members: _(fill in)_
-Repository: _(GitHub link)_ · Demo video: _(YouTube link)_
+Group members: Rabbi Godwin Lauro, Jannah Mae Ynion, Myrajem Mapilit
+Repository: https://github.com/laurorabbigodwin/it120-docker-sms
 
 > Tip: convert this file to PDF (e.g., paste into Word/Google Docs, or `pandoc DOCUMENTATION.md -o documentation.pdf`) and replace the _(fill in)_ placeholders and screenshot notes.
 
