@@ -21,7 +21,7 @@ Split the parts among members so everyone speaks. Suggested length: 8–12 min.
 13. `docker compose up --build -d` then `docker compose ps`
 14. `docker ps`, `docker ps -a`
 15. Port mapping: show `8000:8000`, open http://localhost:8000
-16. Volumes: `docker volume ls`, `docker volume inspect sms-docker-project_pgdata`; send a message → `docker compose down` → `docker compose up -d` → message still there.
+16. Volumes: `docker volume ls`, `docker volume inspect it120-docker-sms_pgdata`; send a message → `docker compose down` → `docker compose up -d` → message still there.
 17. Lifecycle: `docker logs sms_web`, `docker inspect sms_web`, `docker stop sms_web`, `docker start sms_web`, `docker rm -f sms_web` (then `docker compose up -d` to recreate).
 18. App ↔ DB: open /health/ (`"database": "ok"`), then `docker compose exec db psql -U <user> -d <db> -c "SELECT * FROM sms_message;"`
 19. Env vars: show `.env.example` and that `.env` is git-ignored.

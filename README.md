@@ -68,7 +68,7 @@ With `SMS_PROVIDER=console` (default) nothing is sent; the message is printed in
 | Open the database | `docker compose exec db psql -U <POSTGRES_USER> -d <POSTGRES_DB>` |
 | Stop + remove containers | `docker compose down` |
 | Remove containers AND data | `docker compose down -v` |
-| Inspect volume | `docker volume ls` · `docker volume inspect sms-docker-project_pgdata` |
+| Inspect volume | `docker volume ls` · `docker volume inspect it120-docker-sms_pgdata` |
 
 ## Proving data persistence (volume)
 1. Log in and send a message so it appears in History.
